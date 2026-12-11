@@ -1,0 +1,92 @@
+@use 'base/fonts';
+@use 'base/colors';
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--primary-dark);
+    color: white;
+    font-family: 'Almarai', sans-serif;
+}
+
+h1 {
+    font-family: 'Red Rose';
+    font-size: 8.75rem;
+}
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    gap: 80px;
+}
+
+.home-img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: 100%;
+}
+
+.eyebrow {
+    font-size: 3rem;
+}
+
+.primary-button {
+    background-color: var(--secondary-yellow);
+    border: none;
+    cursor: pointer;
+    font-family: 'Red Rose';
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.home-button {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    gap: 20px;
+    font-size: 2.5rem;
+    transition: gap 200ms ease;
+
+    &::before,
+    &::after {
+        content: '';
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        transition: transform 200ms ease;
+    }
+
+    &::before {
+        width: 44px;
+        height: 32px;
+        background-image: url('../assets/img/icons/stadia_controller.png');
+    }
+
+    &::after {
+        width: 40px;
+        height: 30px;
+        background-image: url('../assets/img/icons/arrow.png');
+    }
+
+    &:hover,
+    &:focus-visible {
+        gap: 28px;
+
+        &::before {
+            transform: rotate(-25.77deg) scale(1.125);
+        }
+
+        &::after {
+            background-image: url('../assets/img/icons/arrow_hover.png');
+        }
+    }
+}
