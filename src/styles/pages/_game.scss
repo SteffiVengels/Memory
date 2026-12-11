@@ -1,0 +1,209 @@
+.game {
+    --game-bg: var(--primary-dark);
+    --game-text: white;
+    --game-font: 'Almarai', sans-serif;
+    --header-bg: transparent;
+    --header-radius: 0;
+    --header-padding: 0;
+    --header-box-bg: rgba(255, 255, 255, 0.1);
+    --score-radius: 0;
+    --exit-bg: transparent;
+    --exit-border: white;
+    --exit-radius: 0;
+    --exit-text: var(--game-text);
+    --exit-icon-color: var(--game-text);
+    --card-width: 120px;
+    --card-height: 120px;
+    --card-radius: 0;
+    --card-shadow: none;
+    --card-back-bg: var(--secondary-yellow);
+    --card-back-icon: url('../../assets/img/icons/cards_back.png');
+    --card-front-bg: white;
+    --match-color: var(--secondary-yellow);
+    --match-shadow: 6px 6px 8px 0 rgba(240, 234, 110, 0.3);
+    --player-blue: #2B9BEF;
+    --player-orange: #F7931E;
+    --player-icon-blue: url('../../assets/img/icons/chess_pawn_blue.png');
+    --player-icon-orange: url('../../assets/img/icons/chess_pawn_orange.png');
+
+    padding: 70px 112px;
+    background-color: var(--game-bg);
+    color: var(--game-text);
+    font-family: var(--game-font);
+
+    &.view {
+        justify-content: flex-start;
+        gap: 48px;
+    }
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1216px;
+    padding: var(--header-padding);
+    border-radius: var(--header-radius);
+    background-color: var(--header-bg);
+}
+
+.score-board {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 20px;
+    border-radius: var(--score-radius);
+    background-color: var(--header-box-bg);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.score {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+        content: '';
+        width: 24px;
+        height: 28px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+}
+
+.score-blue {
+    color: var(--player-blue);
+
+    &::before {
+        background-image: var(--player-icon-blue);
+    }
+}
+
+.score-orange {
+    color: var(--player-orange);
+
+    &::before {
+        background-image: var(--player-icon-orange);
+    }
+}
+
+.current-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+}
+
+.player-icon {
+    width: 24px;
+    height: 28px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.player-icon-blue {
+    background-image: var(--player-icon-blue);
+}
+
+.player-icon-orange {
+    background-image: var(--player-icon-orange);
+}
+
+.exit-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border: 2px solid var(--exit-border);
+    border-radius: var(--exit-radius);
+    background-color: var(--exit-bg);
+    color: var(--exit-text);
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &::before {
+        content: '';
+        width: 30px;
+        height: 30px;
+        background-color: var(--exit-icon-color);
+        mask-image: url('../../assets/img/icons/move_item.png');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+    }
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 4), var(--card-width));
+    gap: 16px;
+}
+
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    padding: 0;
+    border: none;
+    background: none;
+    perspective: 800px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 400ms ease;
+
+    .card.is-flipped & {
+        transform: rotateY(180deg);
+    }
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    backface-visibility: hidden;
+}
+
+.card-back {
+    background: var(--card-back-bg);
+
+    &::before {
+        content: '';
+        width: 60px;
+        height: 48px;
+        background-image: var(--card-back-icon);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0.2;
+    }
+}
+
+.card-front {
+    background-color: var(--card-front-bg);
+    transform: rotateY(180deg);
+
+    img {
+        max-width: 70px;
+        max-height: 70px;
+    }
+
+    .card.is-matched & {
+        border: 5px solid var(--match-color);
+        box-shadow: var(--match-shadow);
+    }
+}

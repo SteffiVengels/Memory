@@ -1,6 +1,44 @@
+@use 'mixins' as *;
+
 [data-theme="foods"] {
-    --game-bg: var(--primary-dark);
-    --game-accent: var(--secondary-yellow);
-    --game-text: white;
-    --game-font: 'Almarai', sans-serif;
+    --game-bg: white;
+    --game-text: #9A5B2E;
+    --game-font: 'Klee One', sans-serif;
+    --header-bg: #F0E5DC;
+    --header-radius: 8px;
+    --header-padding: 12px 16px;
+    --header-box-bg: white;
+    --score-radius: 4px;
+    --exit-bg: white;
+    --exit-border: #EE8B3A;
+    --exit-radius: 6px;
+    --exit-text: #EE8B3A;
+    --exit-icon-color: #EE8B3A;
+    --card-width: 120px;
+    --card-height: 120px;
+    --card-radius: 0;
+    --card-shadow: none;
+    --card-back-bg: #EE8B3A;
+    --card-back-icon: url('../../assets/img/icons/cards_back.png');
+    --card-front-bg: #F3ECE6;
+    --match-color: #EE8B3A;
+    --match-shadow: 4px 4px 8px 0 rgba(238, 139, 58, 0.3);
+    --player-blue: #2B7FC4;
+    --player-orange: #EE8B3A;
+
+    @include compact-score-board;
+    @include boxed-player-icon;
+
+    .score-board {
+        font-family: 'Figtree', sans-serif;
+    }
+
+    .exit-button {
+        font-size: 1rem;
+        text-transform: uppercase;
+    }
+
+    .card.is-matched .card-front {
+        border-width: 3px;
+    }
 }

@@ -1,0 +1,44 @@
+@mixin compact-score-board {
+    .score-board {
+        padding: 6px 12px;
+    }
+
+    .score-label {
+        display: none;
+    }
+
+    .score-orange {
+        order: -1;
+    }
+}
+
+@mixin boxed-player-icon {
+    .player-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background-image: none;
+
+        &::before {
+            content: '';
+            width: 20px;
+            height: 24px;
+            background-color: white;
+            mask-image: url('../../assets/img/icons/chess_pawn.png');
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+        }
+    }
+
+    .player-icon-blue {
+        background-color: var(--player-blue);
+    }
+
+    .player-icon-orange {
+        background-color: var(--player-orange);
+    }
+}

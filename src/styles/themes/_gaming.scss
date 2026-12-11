@@ -1,6 +1,29 @@
+@use 'mixins' as *;
+
 [data-theme="gaming"] {
-    --game-bg: var(--primary-dark);
-    --game-accent: var(--secondary-yellow);
+    --game-bg: #2E4E5E;
     --game-text: white;
-    --game-font: 'Almarai', sans-serif;
+    --game-font: 'Orbitron', sans-serif;
+    --header-bg: rgba(255, 255, 255, 0.2);
+    --header-radius: 8px;
+    --header-padding: 12px 16px;
+    --header-box-bg: white;
+    --score-radius: 4px;
+    --exit-bg: transparent;
+    --exit-border: #ED1B76;
+    --exit-radius: 4px;
+    --card-width: 105px;
+    --card-height: 120px;
+    --card-radius: 10px;
+    --card-shadow: 6px 6px 12px 0 rgba(0, 0, 0, 0.25);
+    --card-back-bg: linear-gradient(160deg, #E3277A 0%, #5D2347 100%);
+    --card-back-icon: none;
+    --card-front-bg: #F5F1F3;
+    --match-color: #ED1B76;
+    --match-shadow: 5px 5px 8px 0 rgba(237, 27, 118, 0.3);
+    --player-blue: #2B9BEF;
+    --player-orange: #F7931E;
+
+    @include compact-score-board;
+    @include boxed-player-icon;
 }

@@ -1,6 +1,16 @@
 [data-theme="code_vibes"] {
-    --game-bg: var(--primary-dark);
-    --game-accent: var(--secondary-yellow);
+    --game-bg: #303131;
     --game-text: white;
-    --game-font: 'Almarai', sans-serif;
+    --game-font: 'Red Rose', sans-serif;
+    --header-box-bg: #3E5B54;
+    --exit-bg: #3E5B54;
+    --exit-border: #4DD5BC;
+    --card-back-bg: linear-gradient(160deg, #6ADCC4 0%, #2F8F7A 100%);
+    --card-front-bg: #E8F3EF;
+    --match-color: #4DD5BC;
+    --match-shadow: 6px 6px 8px 0 rgba(77, 213, 188, 0.3);
+    --player-blue: #2B9BEF;
+    --player-orange: #F7931E;
+    --player-icon-blue: url('../../assets/img/icons/player_blue.png');
+    --player-icon-orange: url('../../assets/img/icons/player_orange.png');
 }

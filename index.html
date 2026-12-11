@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory</title>
 
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
     <script type="module" src="/src/main.ts"></script>
 </head>
 
@@ -85,6 +89,22 @@
                     </div>
                 </div>
             </form>
+        </section>
+
+        <section id="game-view" class="view game" hidden>
+            <header class="game-header">
+                <div class="score-board">
+                    <span class="score score-blue"><span class="score-label">Blue</span> <span id="score-blue">0</span></span>
+                    <span class="score score-orange"><span class="score-label">Orange</span> <span id="score-orange">0</span></span>
+                </div>
+                <p class="current-player">
+                    Current player:
+                    <span id="current-player-icon" class="player-icon"></span>
+                </p>
+                <button type="button" id="exit-button" class="exit-button">Exit game</button>
+            </header>
+
+            <div id="game-board" class="game-board"></div>
         </section>
     </main>
 </body>

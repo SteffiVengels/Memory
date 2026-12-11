@@ -1,4 +1,5 @@
 import './styles/main.scss';
+import { startGame, type Player } from './game';
 
 /** themePreviews = alle Theme-Vorschaubilder, Schlüssel = Dateipfad, Wert = fertige URL von Vite */
 const themePreviews = import.meta.glob<string>('./assets/img/themes/*/*_theme_visual.png', {
@@ -25,6 +26,11 @@ const summaryPlayer = document.getElementById('summary-player') as HTMLElement;
 const summarySize = document.getElementById('summary-size') as HTMLElement;
 /** startButton = Start-Button unten rechts, Start: deaktiviert */
 const startButton = document.getElementById('start-button') as HTMLButtonElement;
+
+/** gameView = Section der Spielseite aus dem HTML, Start: versteckt */
+const gameView = document.getElementById('game-view') as HTMLElement;
+/** exitButton = "Exit game"-Button oben rechts im Spiel */
+const exitButton = document.getElementById('exit-button') as HTMLButtonElement;
 
 /**
  * Blendet die aktuelle Ansicht aus und die neue Ansicht ein.
@@ -128,6 +134,25 @@ function updateSettings(): void {
     updateSummary();
 }
 
+/**
+ * Liest die Einstellungen aus dem Formular, startet das Spiel und wechselt zur Spielseite.
+ * Reads the settings from the form, starts the game and switches to the game view.
+ */
+function handleStart(event: SubmitEvent): void {
+    /** Neuladen der Seite durch das Formular verhindern */
+    event.preventDefault();
+    /** formData = alle ausgewählten Werte des Formulars */
+    const formData = new FormData(settingsForm);
+    /** Spiel mit Theme, Spieler und Größe aus dem Formular starten */
+    startGame({
+        theme: String(formData.get('theme')),
+        player: String(formData.get('player')) as Player,
+        size: Number(formData.get('size')),
+    });
+    /** von Settings zur Spielseite wechseln */
+    switchView(settingsView, gameView);
+}
+
 /** wenn (playButton geklickt) dann wechsle von Home zu Settings */
 playButton.addEventListener('click', () => switchView(homeView, settingsView));
 
@@ -135,7 +160,10 @@ playButton.addEventListener('click', () => switchView(homeView, settingsView));
 settingsForm.addEventListener('change', updateSettings);
 
 /** wenn (Formular abgeschickt, also Start geklickt) dann verhindere Neuladen der Seite */
-settingsForm.addEventListener('submit', (event) => event.preventDefault());
+settingsForm.addEventListener('submit', handleStart);
+
+/** wenn (Exit game geklickt) dann zurück zu den Settings */
+exitButton.addEventListener('click', () => switchView(gameView, settingsView));
 
 /** Hover-Vorschau für alle Theme-Zeilen aktivieren */
 addThemeHoverPreview();
