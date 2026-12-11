@@ -11,13 +11,19 @@
 
 <body>
     <main>
-        <hgroup>
-            <p class="eyebrow">It's play time.</p>
-            <h1>Ready to play?</h1>
-        </hgroup>
-        <button type="button" class="primary-button home-button">Play</button>
+        <section id="home-view" class="view home">
+            <hgroup>
+                <p class="eyebrow">It's play time.</p>
+                <h1>Ready to play?</h1>
+            </hgroup>
+            <button type="button" id="play-button" class="primary-button home-button">Play</button>
+            <img class="home-img" src="./src/assets/img/icons/stadia_controller_home.png" alt="">
+        </section>
+
+        <section id="settings-view" class="view settings" hidden>
+            <h2>Settings</h2>
+        </section>
     </main>
-    <img class="home-img" src="./src/assets/img/icons/stadia_controller_home.png" alt="">
 </body>
 
 </html>
