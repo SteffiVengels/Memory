@@ -1,11 +1,30 @@
 import './styles/main.scss';
 
+/** themePreviews = alle Theme-Vorschaubilder, Schlüssel = Dateipfad, Wert = fertige URL von Vite */
+const themePreviews = import.meta.glob<string>('./assets/img/themes/*/*_theme_visual.png', {
+    eager: true,
+    import: 'default',
+});
+
 /** homeView = Section der Startseite aus dem HTML, Start: sichtbar */
 const homeView = document.getElementById('home-view') as HTMLElement;
 /** settingsView = Section der Settings-Seite aus dem HTML, Start: versteckt */
 const settingsView = document.getElementById('settings-view') as HTMLElement;
 /** playButton = Play-Button auf der Startseite */
 const playButton = document.getElementById('play-button') as HTMLButtonElement;
+
+/** settingsForm = Formular mit allen Radio-Buttons der Settings-Seite */
+const settingsForm = document.getElementById('settings-form') as HTMLFormElement;
+/** themePreview = Vorschaubild rechts, Start: Code-Vibes-Bild */
+const themePreview = document.getElementById('theme-preview') as HTMLImageElement;
+/** summaryTheme = Text unten für das gewählte Theme, Start: "Game theme" */
+const summaryTheme = document.getElementById('summary-theme') as HTMLElement;
+/** summaryPlayer = Text unten für den gewählten Spieler, Start: "Player" */
+const summaryPlayer = document.getElementById('summary-player') as HTMLElement;
+/** summarySize = Text unten für die gewählte Spielfeldgröße, Start: "Board size" */
+const summarySize = document.getElementById('summary-size') as HTMLElement;
+/** startButton = Start-Button unten rechts, Start: deaktiviert */
+const startButton = document.getElementById('start-button') as HTMLButtonElement;
 
 /**
  * Blendet die aktuelle Ansicht aus und die neue Ansicht ein.
@@ -18,5 +37,76 @@ function switchView(from: HTMLElement, to: HTMLElement): void {
     to.hidden = false;
 }
 
+/**
+ * Gibt den angezeigten Text des ausgewählten Radio-Buttons einer Gruppe zurück.
+ * Returns the visible label text of the checked radio button in a group.
+ */
+function getCheckedLabel(name: string): string | null {
+    /** checked = Radio-Button der Gruppe "name", der ausgewählt ist, sonst null */
+    const checked = settingsForm.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    /** wenn (nichts ausgewählt) dann gib null zurück */
+    if (!checked) return null;
+    /** gib Text des <span> direkt nach dem Radio-Button zurück, sonst null */
+    return checked.nextElementSibling?.textContent ?? null;
+}
+
+/**
+ * Wechselt das Vorschaubild passend zum ausgewählten Theme.
+ * Swaps the preview image to match the selected theme.
+ */
+function updateThemePreview(): void {
+    /** theme = value des ausgewählten Theme-Radio-Buttons, z. B. "gaming" */
+    const theme = new FormData(settingsForm).get('theme');
+    /** wenn (kein Theme ausgewählt) dann beende Funktion */
+    if (!theme) return;
+    /** path = Schlüssel des passenden Bildes in themePreviews */
+    const path = `./assets/img/themes/${theme}/${theme}_theme_visual.png`;
+    /** themePreview.src = URL des passenden Bildes */
+    themePreview.src = themePreviews[path];
+}
+
+/**
+ * Aktualisiert die Zusammenfassung unten und schaltet den Start-Button frei.
+ * Updates the summary bar and enables the start button.
+ */
+function updateSummary(): void {
+    /** themeLabel = Text des gewählten Themes, sonst null */
+    const themeLabel = getCheckedLabel('theme');
+    /** playerLabel = Text des gewählten Spielers, sonst null */
+    const playerLabel = getCheckedLabel('player');
+    /** size = value der gewählten Größe, z. B. "16", sonst null */
+    const size = new FormData(settingsForm).get('size');
+
+    /** summaryTheme-Text = gewähltes Theme oder Platzhalter "Game theme" */
+    summaryTheme.textContent = themeLabel ?? 'Game theme';
+    /** summaryPlayer-Text = wenn (Spieler gewählt) dann "Blue Player", sonst Platzhalter "Player" */
+    summaryPlayer.textContent = playerLabel ? `${playerLabel} Player` : 'Player';
+    /** summarySize-Text = wenn (Größe gewählt) dann "Board-16 Cards", sonst Platzhalter "Board size" */
+    summarySize.textContent = size ? `Board-${size} Cards` : 'Board size';
+
+    /** startButton deaktiviert, wenn (mindestens eine Gruppe nicht ausgewählt) */
+    startButton.disabled = !themeLabel || !playerLabel || !size;
+}
+
+/**
+ * Bringt Vorschau und Zusammenfassung auf den aktuellen Stand des Formulars.
+ * Syncs preview and summary with the current form state.
+ */
+function updateSettings(): void {
+    /** Vorschaubild passend zum Theme setzen */
+    updateThemePreview();
+    /** Zusammenfassung und Start-Button aktualisieren */
+    updateSummary();
+}
+
 /** wenn (playButton geklickt) dann wechsle von Home zu Settings */
 playButton.addEventListener('click', () => switchView(homeView, settingsView));
+
+/** wenn (irgendein Radio-Button im Formular geändert) dann aktualisiere Vorschau und Zusammenfassung */
+settingsForm.addEventListener('change', updateSettings);
+
+/** wenn (Formular abgeschickt, also Start geklickt) dann verhindere Neuladen der Seite */
+settingsForm.addEventListener('submit', (event) => event.preventDefault());
+
+/** beim Laden einmal Vorschau und Zusammenfassung setzen */
+updateSettings();
