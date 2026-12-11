@@ -51,6 +51,17 @@ function getCheckedLabel(name: string): string | null {
 }
 
 /**
+ * Zeigt das Vorschaubild eines bestimmten Themes an.
+ * Shows the preview image of a given theme.
+ */
+function showThemePreview(theme: string): void {
+    /** path = Schlüssel des passenden Bildes in themePreviews */
+    const path = `./assets/img/themes/${theme}/${theme}_theme_visual.png`;
+    /** themePreview.src = URL des passenden Bildes */
+    themePreview.src = themePreviews[path];
+}
+
+/**
  * Wechselt das Vorschaubild passend zum ausgewählten Theme.
  * Swaps the preview image to match the selected theme.
  */
@@ -59,10 +70,28 @@ function updateThemePreview(): void {
     const theme = new FormData(settingsForm).get('theme');
     /** wenn (kein Theme ausgewählt) dann beende Funktion */
     if (!theme) return;
-    /** path = Schlüssel des passenden Bildes in themePreviews */
-    const path = `./assets/img/themes/${theme}/${theme}_theme_visual.png`;
-    /** themePreview.src = URL des passenden Bildes */
-    themePreview.src = themePreviews[path];
+    /** Vorschau des ausgewählten Themes anzeigen */
+    showThemePreview(theme.toString());
+}
+
+/**
+ * Zeigt beim Hover über ein Theme dessen Vorschau und danach wieder die des ausgewählten Themes.
+ * Shows a theme's preview on hover and restores the selected theme's preview afterwards.
+ */
+function addThemeHoverPreview(): void {
+    /** themeInputs = alle Radio-Buttons der Gruppe "theme" */
+    const themeInputs = settingsForm.querySelectorAll<HTMLInputElement>('input[name="theme"]');
+    /** für jeden Theme-Radio-Button */
+    themeInputs.forEach((input) => {
+        /** label = umschließendes <label>, also die ganze Zeile mit Kreis und Text */
+        const label = input.closest('label');
+        /** wenn (kein Label gefunden) dann überspringe diesen Button */
+        if (!label) return;
+        /** wenn (Maus fährt auf die Zeile) dann zeige Vorschau dieses Themes */
+        label.addEventListener('mouseenter', () => showThemePreview(input.value));
+        /** wenn (Maus verlässt die Zeile) dann zeige wieder Vorschau des ausgewählten Themes */
+        label.addEventListener('mouseleave', updateThemePreview);
+    });
 }
 
 /**
@@ -107,6 +136,9 @@ settingsForm.addEventListener('change', updateSettings);
 
 /** wenn (Formular abgeschickt, also Start geklickt) dann verhindere Neuladen der Seite */
 settingsForm.addEventListener('submit', (event) => event.preventDefault());
+
+/** Hover-Vorschau für alle Theme-Zeilen aktivieren */
+addThemeHoverPreview();
 
 /** beim Laden einmal Vorschau und Zusammenfassung setzen */
 updateSettings();
