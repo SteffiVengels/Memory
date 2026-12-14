@@ -67,12 +67,42 @@
     --match-shadow: 4px 4px 8px 0 rgba(238, 139, 58, 0.3);
     --player-blue: #097FC5;
     --player-orange: #EA6900;
+    --game-over-bg: #F3832D;
+    --game-over-text: white;
+    --game-over-title-font-size: 8rem;
+    --game-over-title-font-weight: 400;
+    --game-over-title-color: white;
+    --game-over-title-transform: uppercase;
+    --game-over-title-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    --final-score-label-font-size: 2.5rem;
+    --result-bg: #F6F6F6;
+    --result-text: #A45212;
+    --result-eyebrow-font-size: 2.5rem;
+    --result-title-font-size: 5rem;
+    --result-title-font-weight: 400;
+    --result-title-transform: none;
+    --result-blue-color: #A45212;
+    --result-orange-color: #A45212;
+    --draw-title-color: #F3832D;
+    --draw-eyebrow-color: #F3832D;
+    --result-image-height: 250px;
+    --draw-image-height: 219px;
+    --result-image-bg: #F8E6D5;
+    --result-image-padding: 25px 32px;
+    --draw-image-padding: 36px 23px;
+    --result-image-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    --restart-bg: #F3832D;
+    --restart-border: #F3832D;
+    --restart-text: white;
+    --restart-font-size: 1rem;
+    --restart-padding: 12px 20px;
 
     @include compact-score-board;
     @include boxed-player-icon;
 
     .exit-button,
-    .dialog-button {
+    .dialog-button,
+    .restart-button {
         text-transform: uppercase;
     }
 }

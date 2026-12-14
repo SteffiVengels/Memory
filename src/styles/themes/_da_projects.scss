@@ -25,8 +25,8 @@
     --exit-bg: #C3E5F1;
     --exit-border: #C3E5F1;
     --exit-radius: 10px;
-    --exit-text: #2F7192;
-    --exit-icon-color: #2F7192;
+    --exit-text: #1E7594;
+    --exit-icon-color: #1E7594;
     --exit-hover-bg: #1E7594;
     --exit-hover-text: white;
     --exit-hover-border: #1E7594;
@@ -66,6 +66,24 @@
     --match-shadow: 4px 4px 8px 0 rgba(47, 113, 146, 0.3);
     --player-blue: #097FC5;
     --player-orange: #EA6900;
+    --game-over-bg: #1E7594;
+    --game-over-text: white;
+    --game-over-title-font-size: 8rem;
+    --game-over-title-color: #E9584F;
+    --game-over-title-transform: uppercase;
+    --game-over-title-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    --final-score-label-font-size: 2.5rem;
+    --result-eyebrow-font-size: 2.5rem;
+    --result-title-font-size: 4.875rem;
+    --result-title-transform: none;
+    --result-blue-color: white;
+    --result-orange-color: white;
+    --draw-title-color: #E9584F;
+    --draw-title-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    --result-image-height: 262px;
+    --draw-image-height: 289px;
+    --restart-font-size: 1.25rem;
+    --restart-padding: 12px 20px;
 
     @include compact-score-board;
     @include boxed-player-icon;

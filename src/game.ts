@@ -1,4 +1,5 @@
-import type { GameSettings, Player } from './interfaces/game-settings.interface';
+import { hideGameOver, showGameOver } from './game-over';
+import type { GameSettings, Player, Scores } from './interfaces/game-settings.interface';
 
 const cardImages = import.meta.glob<string>('./assets/img/themes/*/cards/*.png', {
     eager: true,
@@ -11,10 +12,14 @@ const scoreBlue = document.getElementById('score-blue') as HTMLElement;
 const scoreOrange = document.getElementById('score-orange') as HTMLElement;
 const currentPlayerIcon = document.getElementById('current-player-icon') as HTMLElement;
 
+const GAME_OVER_DELAY = 800;
+
+let currentTheme = '';
 let currentPlayer: Player = 'blue';
-let scores = { blue: 0, orange: 0 };
+let scores: Scores = { blue: 0, orange: 0 };
 let flippedCards: HTMLButtonElement[] = [];
 let isLocked = false;
+let gameOverTimer = 0;
 
 /**
  * Returns a new list with the items in random order.
@@ -150,6 +155,19 @@ function keepPair(): void {
     scores[currentPlayer] += 1;
     flippedCards = [];
     updateHeader();
+
+    if (allPairsFound()) {
+        isLocked = true;
+        gameOverTimer = setTimeout(() => showGameOver(currentTheme, scores), GAME_OVER_DELAY);
+    }
+}
+
+/**
+ * Returns true when every card on the board is part of a found pair.
+ */
+function allPairsFound(): boolean {
+    const openCards = gameBoard.querySelectorAll('.card:not(.is-matched)');
+    return openCards.length === 0;
 }
 
 /**
@@ -168,6 +186,9 @@ function hideCards(): void {
  * Starts a new game with the chosen settings.
  */
 export function startGame(settings: GameSettings): void {
+    clearTimeout(gameOverTimer);
+    hideGameOver();
+    currentTheme = settings.theme;
     gameView.dataset.theme = settings.theme;
     currentPlayer = settings.player;
     scores = { blue: 0, orange: 0 };

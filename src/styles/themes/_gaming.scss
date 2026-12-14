@@ -61,6 +61,19 @@
     --match-shadow: 5px 5px 8px 0 rgba(237, 27, 118, 0.3);
     --player-blue: #097FC5;
     --player-orange: #EA6900;
+    --game-over-title-font-size: 7.75rem;
+    --game-over-title-color: #ED1B76;
+    --game-over-title-transform: uppercase;
+    --result-eyebrow-font-size: 1.75rem;
+    --result-title-font-size: 4rem;
+    --result-title-transform: none;
+    --result-title-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    --draw-title-color: #ED1B76;
+    --draw-title-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    --result-image-height: 364px;
+    --draw-image-height: 281px;
+    --restart-font-size: 1.25rem;
+    --restart-padding: 12px 20px;
 
     @include compact-score-board;
     @include boxed-player-icon;

@@ -42,4 +42,13 @@
     --player-orange: #F58E39;
     --player-icon-blue: url('../../assets/img/icons/player_blue.png');
     --player-icon-orange: url('../../assets/img/icons/player_orange.png');
+    --game-over-title-color: #4DD5BC;
+    --game-over-title-shadow: -3px -2px 0 #d6f5f0;
+    --draw-title-color: #4DD5BC;
+    --draw-title-shadow: -3px -2px 0 #d6f5f0;
+    --confetti: url('../../assets/img/themes/code_vibes/Confetti.png');
+
+    @media (min-width: 1440px) {
+        --confetti: url('../../assets/img/themes/code_vibes/Confetti_widescreen.png');
+    }
 }

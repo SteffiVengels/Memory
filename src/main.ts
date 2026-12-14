@@ -1,5 +1,6 @@
 import './styles/main.scss';
 import { startGame } from './game';
+import { hideGameOver } from './game-over';
 import type { Player } from './interfaces/game-settings.interface';
 
 const themePreviews = import.meta.glob<string>('./assets/img/themes/*/*_theme_visual.png', {
@@ -16,6 +17,7 @@ const startButton = document.getElementById('start-button') as HTMLButtonElement
 const exitButton = document.getElementById('exit-button') as HTMLButtonElement;
 const backButton = document.getElementById('back-button') as HTMLButtonElement;
 const quitButton = document.getElementById('quit-button') as HTMLButtonElement;
+const restartButton = document.getElementById('restart-button') as HTMLButtonElement;
 
 const exitDialog = document.getElementById('exit-dialog') as HTMLDialogElement;
 
@@ -156,10 +158,19 @@ function quitGame(): void {
     switchView(gameView, settingsView);
 }
 
+/**
+ * Closes the result screen and goes back to the start view.
+ */
+function backToStart(): void {
+    hideGameOver();
+    switchView(gameView, homeView);
+}
+
 playButton.addEventListener('click', () => switchView(homeView, settingsView));
 exitButton.addEventListener('click', openExitDialog);
 backButton.addEventListener('click', () => exitDialog.close());
 quitButton.addEventListener('click', quitGame);
+restartButton.addEventListener('click', backToStart);
 settingsForm.addEventListener('change', updateSettings);
 settingsForm.addEventListener('submit', handleStart);
 

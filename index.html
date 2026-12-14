@@ -113,6 +113,26 @@
                     <button type="button" id="quit-button" class="dialog-button dialog-button-secondary">Exit game</button>
                 </div>
             </dialog>
+
+            <div id="game-over" class="game-over" hidden>
+                <div class="game-over-screen">
+                    <h2 class="game-over-title">Game over</h2>
+                    <p class="final-score-label">Final score</p>
+                    <div class="score-board final-score">
+                        <span class="score score-blue"><span class="score-label">Blue</span> <span id="final-score-blue">0</span></span>
+                        <span class="score score-orange"><span class="score-label">Orange</span> <span id="final-score-orange">0</span></span>
+                    </div>
+                </div>
+
+                <div id="result-screen" class="result-screen" hidden>
+                    <hgroup class="result-heading">
+                        <p id="result-eyebrow" class="result-eyebrow">The winner is</p>
+                        <h2 id="result-title" class="result-title"></h2>
+                    </hgroup>
+                    <img id="result-image" class="result-image" alt="">
+                    <button type="button" id="restart-button" class="restart-button">Back to start</button>
+                </div>
+            </div>
         </section>
     </main>
 </body>
