@@ -1,39 +1,72 @@
-@use 'mixins' as *;
+@use '../abstract/mixins' as *;
 
 [data-theme="da_projects"] {
     --game-bg: white;
     --game-text: #2F7192;
     --game-font: 'Figtree', sans-serif;
-    --header-bg: #EDF2F4;
+    --header-bg: #F0F3F4;
     --header-radius: 8px;
     --header-padding: 12px 16px;
+    --score-font-size: 1.875rem;
+    --score-font-weight: 700;
+    --score-icon-width: 20px;
+    --score-icon-height: 25px;
+    --current-player-font-size: 2rem;
+    --current-player-font-weight: 700;
+    --player-icon-width: 40px;
+    --player-icon-height: 40px;
+    --player-box-width: 40px;
+    --player-box-height: 40px;
+    --player-box-radius: 8px;
+    --exit-font-size: 1.25rem;
+    --exit-font-weight: 700;
     --header-box-bg: white;
     --score-radius: 4px;
     --exit-bg: #C3E5F1;
     --exit-border: #C3E5F1;
-    --exit-radius: 6px;
+    --exit-radius: 10px;
     --exit-text: #2F7192;
     --exit-icon-color: #2F7192;
+    --exit-hover-bg: #1E7594;
+    --exit-hover-text: white;
+    --exit-hover-border: #1E7594;
+    --exit-hover-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
+    --exit-hover-icon-color: white;
+    --popup-bg: #F0F5F9;
+    --popup-text: #2B5165;
+    --popup-title-font-size: 1.75rem;
+    --popup-title-font-weight: 700;
+    --popup-button-font-size: 1rem;
+    --popup-button-padding: 12px 20px;
+    --popup-button-radius: 10px;
+    --popup-radius: 20px;
+    --popup-primary-bg: #BFE5F2;
+    --popup-primary-text: #1E7594;
+    --popup-primary-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
+    --popup-primary-hover-bg: #1E7594;
+    --popup-primary-hover-border: #1E7594;
+    --popup-primary-hover-text: white;
+    --popup-primary-hover-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
+    --popup-secondary-bg: #FD8A81;
+    --popup-secondary-border: #FD8A81;
+    --popup-secondary-text: white;
+    --popup-secondary-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
+    --popup-secondary-hover-bg: #E9584F;
+    --popup-secondary-hover-border: #E9584F;
+    --popup-secondary-hover-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
     --card-width: 120px;
     --card-height: 100px;
-    --card-radius: 8px;
+    --card-radius: 13px;
     --card-shadow: none;
-    --card-back-bg: #2F7192;
+    --card-back-bg: #1E7594;
     --card-back-icon: url('../../assets/img/icons/cards_back.png');
-    --card-front-bg: #EAF1F3;
-    --match-color: #2F7192;
+    --card-front-bg: #EAF2F4;
+    --match-color: #1E7594;
+    --match-border-width: 2px;
     --match-shadow: 4px 4px 8px 0 rgba(47, 113, 146, 0.3);
-    --player-blue: #2B7FC4;
-    --player-orange: #F7931E;
+    --player-blue: #097FC5;
+    --player-orange: #EA6900;
 
     @include compact-score-board;
     @include boxed-player-icon;
-
-    .current-player {
-        font-weight: 700;
-    }
-
-    .card.is-matched .card-front {
-        border-width: 2px;
-    }
 }

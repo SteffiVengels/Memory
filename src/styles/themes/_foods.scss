@@ -1,44 +1,78 @@
-@use 'mixins' as *;
+@use '../abstract/mixins' as *;
 
 [data-theme="foods"] {
     --game-bg: white;
-    --game-text: #9A5B2E;
+    --game-text: #A45212;
     --game-font: 'Klee One', sans-serif;
-    --header-bg: #F0E5DC;
+    --header-bg: #F0E5D9;
     --header-radius: 8px;
     --header-padding: 12px 16px;
+    --score-font: 'Delius Unicase', sans-serif;
+    --score-font-size: 2rem;
+    --score-font-weight: 700;
+    --score-icon-width: 20px;
+    --score-icon-height: 25px;
+    --current-player-font-size: 2rem;
+    --current-player-font-weight: 600;
+    --player-icon-width: 40px;
+    --player-icon-height: 40px;
+    --player-box-width: 40px;
+    --player-box-height: 40px;
+    --player-box-radius: 4px;
+    --exit-font: 'Delius Unicase', sans-serif;
+    --exit-font-size: 1rem;
+    --exit-font-weight: 700;
     --header-box-bg: white;
     --score-radius: 4px;
     --exit-bg: white;
-    --exit-border: #EE8B3A;
-    --exit-radius: 6px;
-    --exit-text: #EE8B3A;
-    --exit-icon-color: #EE8B3A;
+    --exit-border: #F3832D;
+    --exit-radius: 10px;
+    --exit-text: #F3832D;
+    --exit-icon-color: #F3832D;
+    --exit-hover-bg: #F3832D;
+    --exit-hover-text: white;
+    --exit-hover-border: #F3832D;
+    --exit-hover-shadow: 3px 3px 5px 0 rgba(47, 46, 46, 0.2);
+    --exit-hover-icon-color: white;
+    --popup-bg: #F5F5F5;
+    --popup-text: #A45212;
+    --popup-title-font-size: 1.75rem;
+    --popup-title-font-weight: 400;
+    --popup-button-font: 'Delius Unicase', sans-serif;
+    --popup-button-font-size: 1rem;
+    --popup-button-padding: 12px 20px;
+    --popup-button-radius: 10px;
+    --popup-radius: 20px;
+    --popup-primary-bg: #FFAB3E;
+    --popup-primary-text: white;
+    --popup-primary-hover-bg: #F3832D;
+    --popup-primary-hover-border: #F3832D;
+    --popup-primary-hover-shadow: 3px 3px 5px 0 rgba(0, 0, 0, 0.2);
+    --popup-secondary-bg: #FFF8F0;
+    --popup-secondary-border: #F3832D;
+    --popup-secondary-text: #F3832D;
+    --popup-secondary-hover-bg: #F3832D;
+    --popup-secondary-hover-border: #F3832D;
+    --popup-secondary-hover-text: white;
+    --popup-secondary-hover-shadow: 3px 3px 5px 0 rgba(0, 0, 0, 0.2);
     --card-width: 120px;
     --card-height: 120px;
     --card-radius: 0;
     --card-shadow: none;
-    --card-back-bg: #EE8B3A;
+    --card-back-bg: #F3832D;
     --card-back-icon: url('../../assets/img/icons/cards_back.png');
     --card-front-bg: #F3ECE6;
-    --match-color: #EE8B3A;
+    --match-color: #F3832D;
+    --match-border-width: 3px;
     --match-shadow: 4px 4px 8px 0 rgba(238, 139, 58, 0.3);
-    --player-blue: #2B7FC4;
-    --player-orange: #EE8B3A;
+    --player-blue: #097FC5;
+    --player-orange: #EA6900;
 
     @include compact-score-board;
     @include boxed-player-icon;
 
-    .score-board {
-        font-family: 'Figtree', sans-serif;
-    }
-
-    .exit-button {
-        font-size: 1rem;
+    .exit-button,
+    .dialog-button {
         text-transform: uppercase;
-    }
-
-    .card.is-matched .card-front {
-        border-width: 3px;
     }
 }

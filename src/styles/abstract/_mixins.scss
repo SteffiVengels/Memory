@@ -1,6 +1,6 @@
 @mixin compact-score-board {
     .score-board {
-        padding: 6px 12px;
+        padding: 16px;
     }
 
     .score-label {
@@ -17,15 +17,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
+        width: var(--player-box-width);
+        height: var(--player-box-height);
+        border-radius: var(--player-box-radius);
         background-image: none;
 
         &::before {
             content: '';
-            width: 20px;
-            height: 24px;
+            width: var(--player-icon-width);
+            height: var(--player-icon-height);
             background-color: white;
             mask-image: url('../../assets/img/icons/chess_pawn.png');
             mask-size: contain;
