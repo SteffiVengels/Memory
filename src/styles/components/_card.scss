@@ -1,4 +1,5 @@
 @use '../abstract/mixins' as *;
+@use '../abstract/breakpoints' as *;
 
 .card {
     width: var(--card-width);
@@ -8,6 +9,12 @@
     background: none;
     perspective: 800px;
     cursor: pointer;
+
+    @include tablet {
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--card-ratio);
+    }
 }
 
 .card-inner {
@@ -43,6 +50,11 @@
         height: 48px;
         background-image: var(--card-back-icon);
         @include contain-background;
+
+        @include tablet {
+            width: 50%;
+            height: 40%;
+        }
     }
 }
 
@@ -53,10 +65,19 @@
     img {
         max-width: 70px;
         max-height: 70px;
+
+        @include tablet {
+            max-width: 60%;
+            max-height: 60%;
+        }
     }
 
     .card.is-matched & {
         border: var(--match-border-width) solid var(--match-color);
         box-shadow: var(--match-shadow);
+
+        @include mobile {
+            border-width: min(var(--match-border-width), 3px);
+        }
     }
 }

@@ -1,4 +1,5 @@
 @use '../abstract/mixins' as *;
+@use '../abstract/breakpoints' as *;
 
 .settings {
     color: var(--primary-dark);
@@ -11,6 +12,17 @@
     width: 100%;
     max-width: 1440px;
     padding: 40px 112px;
+
+    @include tablet {
+        flex-direction: column;
+        gap: 48px;
+        padding: 40px 24px;
+    }
+
+    @include mobile {
+        gap: 40px;
+        padding: 32px 16px;
+    }
 }
 
 .settings-options {
@@ -18,12 +30,21 @@
     flex-direction: column;
     gap: 40px;
     width: 360px;
+
+    @include tablet {
+        width: 100%;
+        max-width: 460px;
+    }
 }
 
 .settings-title {
     position: relative;
     align-self: flex-start;
     padding-bottom: 12px;
+
+    @include mobile {
+        font-size: 2.5rem;
+    }
 
     &::before {
         content: '';
@@ -144,6 +165,15 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 40px;
+
+    @include tablet {
+        align-items: center;
+        width: 100%;
+    }
+
+    @include mobile {
+        gap: 24px;
+    }
 }
 
 .theme-preview {
@@ -157,6 +187,17 @@
     gap: 24px;
     padding: 14px 20px;
     background-color: var(--light-grey);
+
+    @include tablet {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    @include mobile {
+        gap: 12px 16px;
+        width: 100%;
+        padding: 16px;
+    }
 }
 
 .summary-item {
@@ -164,6 +205,15 @@
     align-items: center;
     gap: 24px;
     font-size: 1.25rem;
+
+    @include tablet {
+        white-space: nowrap;
+    }
+
+    @include mobile {
+        gap: 16px;
+        font-size: 1rem;
+    }
 
     & + &::before {
         content: '';
@@ -188,6 +238,11 @@
     padding: 14px 20px;
     font-size: 1.25rem;
     transition: font-size 200ms ease;
+
+    @include mobile {
+        flex-basis: 100%;
+        justify-content: center;
+    }
 
     &::before {
         content: '';

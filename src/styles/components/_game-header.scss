@@ -1,4 +1,5 @@
 @use '../abstract/mixins' as *;
+@use '../abstract/breakpoints' as *;
 
 .game-header {
     display: grid;
@@ -9,6 +10,14 @@
     padding: var(--header-padding);
     border-radius: var(--header-radius);
     background-color: var(--header-bg);
+
+    @include small-tablet {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "score exit"
+            "player player";
+        gap: 12px;
+    }
 }
 
 .score-board {
@@ -22,6 +31,25 @@
     font-family: var(--score-font);
     font-size: var(--score-font-size);
     font-weight: var(--score-font-weight);
+
+    @include tablet {
+        gap: 24px;
+    }
+
+    @include small-tablet {
+        grid-area: score;
+    }
+
+    @include mobile {
+        gap: 8px;
+        font-size: min(var(--score-font-size), 1.25rem);
+    }
+}
+
+.score-label {
+    @include mobile {
+        display: none;
+    }
 }
 
 .score {
@@ -59,6 +87,19 @@
     gap: 12px;
     font-size: var(--current-player-font-size);
     font-weight: var(--current-player-font-weight);
+
+    @include tablet {
+        font-size: min(var(--current-player-font-size), 1.5rem);
+    }
+
+    @include small-tablet {
+        grid-area: player;
+        justify-self: center;
+    }
+
+    @include mobile {
+        font-size: min(var(--current-player-font-size), 1.25rem);
+    }
 }
 
 .player-icon {

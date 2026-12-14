@@ -1,8 +1,28 @@
 @use '../abstract/mixins' as *;
+@use '../abstract/breakpoints' as *;
 
 .home {
     background-color: var(--primary-dark);
     color: white;
+
+    hgroup,
+    .home-button {
+        position: relative;
+    }
+
+    @include tablet {
+        gap: 56px;
+        padding: 24px;
+        text-align: center;
+
+        h1 {
+            font-size: min(8.75rem, 13vw);
+        }
+    }
+
+    @include mobile {
+        gap: 40px;
+    }
 }
 
 .home-img {
@@ -10,10 +30,19 @@
     left: 0;
     bottom: 0;
     max-width: 100%;
+    pointer-events: none;
+
+    @include tablet {
+        max-width: 60%;
+    }
 }
 
 .eyebrow {
     font-size: 3rem;
+
+    @include tablet {
+        font-size: min(3rem, 6vw);
+    }
 }
 
 .home-button {
@@ -53,6 +82,17 @@
 
         &::after {
             background-image: url('../../assets/img/icons/arrow_hover.png');
+        }
+    }
+
+    @include mobile {
+        padding: 16px 20px;
+        gap: 14px;
+        font-size: 1.75rem;
+
+        &:hover,
+        &:focus-visible {
+            gap: 20px;
         }
     }
 }

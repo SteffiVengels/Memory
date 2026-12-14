@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as *;
+
 .primary-button {
     background-color: var(--secondary-yellow);
     border: none;
@@ -47,6 +49,22 @@
     &:hover::before,
     &:focus-visible::before {
         background-color: var(--exit-hover-icon-color);
+    }
+
+    @include small-tablet {
+        grid-area: exit;
+        white-space: nowrap;
+    }
+
+    @include mobile {
+        gap: 4px;
+        padding: 8px 10px;
+        font-size: min(var(--exit-font-size), 0.875rem);
+
+        &::before {
+            width: 20px;
+            height: 20px;
+        }
     }
 }
 

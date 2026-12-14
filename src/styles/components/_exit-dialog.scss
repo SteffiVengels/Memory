@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as *;
+
 .exit-dialog {
     width: 540px;
     max-width: calc(100% - 32px);
@@ -12,6 +14,10 @@
     &::backdrop {
         background-color: var(--popup-backdrop);
     }
+
+    @include mobile {
+        padding: 24px 20px;
+    }
 }
 
 .exit-dialog-title {
@@ -20,6 +26,10 @@
     font-weight: var(--popup-title-font-weight);
     line-height: 1.4;
     text-align: center;
+
+    @include mobile {
+        font-size: min(var(--popup-title-font-size), 1.375rem);
+    }
 }
 
 .exit-dialog-actions {
@@ -27,6 +37,12 @@
     justify-content: center;
     gap: 24px;
     margin-top: 48px;
+
+    @include mobile {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 32px;
+    }
 }
 
 .dialog-button {

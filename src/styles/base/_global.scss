@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as *;
+
 * {
     margin: 0;
     box-sizing: border-box;
@@ -35,4 +37,9 @@ main {
     flex-direction: column;
     height: 100%;
     gap: 80px;
+
+    @include tablet {
+        height: auto;
+        min-height: 100%;
+    }
 }

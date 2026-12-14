@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as *;
+
 .game-over {
     position: fixed;
     inset: 0;
@@ -16,6 +18,11 @@
     align-items: center;
     justify-content: center;
     background-color: var(--game-over-bg);
+
+    @include mobile {
+        padding: 24px 16px;
+        text-align: center;
+    }
 }
 
 .game-over-title {
@@ -27,11 +34,23 @@
     color: var(--game-over-title-color);
     text-shadow: var(--game-over-title-shadow);
     text-transform: var(--game-over-title-transform);
+
+    @include tablet {
+        font-size: min(var(--game-over-title-font-size), 14vw);
+    }
+
+    @include mobile {
+        margin-bottom: 24px;
+    }
 }
 
 .final-score-label {
     margin-bottom: 16px;
     font-size: var(--final-score-label-font-size);
+
+    @include mobile {
+        font-size: min(var(--final-score-label-font-size), 1.5rem);
+    }
 }
 
 .result-screen {
@@ -43,6 +62,10 @@
     background-size: 100% auto;
     background-repeat: no-repeat;
     animation: result-slide-in var(--result-slide-duration) ease-out;
+
+    @include mobile {
+        gap: 32px;
+    }
 }
 
 .result-heading {
@@ -54,6 +77,10 @@
 
 .result-eyebrow {
     font-size: var(--result-eyebrow-font-size);
+
+    @include mobile {
+        font-size: min(var(--result-eyebrow-font-size), 7vw);
+    }
 
     [data-result="draw"] & {
         color: var(--draw-eyebrow-color);
@@ -68,6 +95,10 @@
     text-transform: var(--result-title-transform);
     text-shadow: var(--result-title-shadow);
 
+    @include tablet {
+        font-size: min(var(--result-title-font-size), 11vw);
+    }
+
     [data-result="blue"] & {
         color: var(--result-blue-color);
     }
@@ -81,6 +112,10 @@
         color: var(--draw-title-color);
         text-shadow: var(--draw-title-shadow);
         text-transform: uppercase;
+
+        @include tablet {
+            font-size: min(var(--draw-title-font-size), 20vw);
+        }
     }
 }
 
@@ -91,9 +126,21 @@
     background-color: var(--result-image-bg);
     box-shadow: var(--result-image-shadow);
 
+    @include mobile {
+        width: auto;
+        height: auto;
+        max-width: 70vw;
+        max-height: min(var(--result-image-height), 35vh);
+    }
+
     [data-result="draw"] & {
         height: var(--draw-image-height);
         padding: var(--draw-image-padding);
+
+        @include mobile {
+            height: auto;
+            max-height: min(var(--draw-image-height), 35vh);
+        }
     }
 }
 

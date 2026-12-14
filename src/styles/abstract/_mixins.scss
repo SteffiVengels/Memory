@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 @mixin contain-background {
     background-size: contain;
     background-repeat: no-repeat;
@@ -7,6 +9,14 @@
 @mixin compact-score-board {
     .score-board {
         padding: 16px;
+
+        @include mobile {
+            padding: 8px 10px;
+        }
+    }
+
+    @include mobile {
+        --header-padding: 12px;
     }
 
     .score-label {

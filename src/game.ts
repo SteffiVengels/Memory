@@ -51,16 +51,6 @@ function getThemeImages(theme: string): string[] {
 }
 
 /**
- * Returns the number of grid columns for a board size.
- */
-function getColumns(size: number): number {
-    if (size === 16) {
-        return 4;
-    }
-    return 6;
-}
-
-/**
  * Creates the HTML for a single card.
  */
 function createCardHtml(imageUrl: string): string {
@@ -87,7 +77,7 @@ function renderBoard(theme: string, size: number): void {
         html += createCardHtml(imageUrl);
     }
 
-    gameBoard.style.setProperty('--columns', String(getColumns(size)));
+    gameBoard.dataset.size = String(size);
     gameBoard.innerHTML = html;
     addCardListeners();
 }
