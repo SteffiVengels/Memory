@@ -9,7 +9,6 @@
     --header-padding: 12px 16px;
     --score-font: 'Delius Unicase', sans-serif;
     --score-font-size: 2rem;
-    --score-font-weight: 700;
     --score-icon-width: 20px;
     --score-icon-height: 25px;
     --current-player-font-size: 2rem;
@@ -18,10 +17,8 @@
     --player-icon-height: 40px;
     --player-box-width: 40px;
     --player-box-height: 40px;
-    --player-box-radius: 4px;
     --exit-font: 'Delius Unicase', sans-serif;
     --exit-font-size: 1rem;
-    --exit-font-weight: 700;
     --header-box-bg: white;
     --score-radius: 4px;
     --exit-bg: white;
@@ -55,12 +52,7 @@
     --popup-secondary-hover-border: #F3832D;
     --popup-secondary-hover-text: white;
     --popup-secondary-hover-shadow: 3px 3px 5px 0 rgba(0, 0, 0, 0.2);
-    --card-width: 120px;
-    --card-height: 120px;
-    --card-radius: 0;
-    --card-shadow: none;
     --card-back-bg: #F3832D;
-    --card-back-icon: url('../../assets/img/icons/cards_back.png');
     --card-front-bg: #F3ECE6;
     --match-color: #F3832D;
     --match-border-width: 3px;
@@ -77,7 +69,6 @@
     --final-score-label-font-size: 2.5rem;
     --result-bg: #F6F6F6;
     --result-text: #A45212;
-    --result-eyebrow-font-size: 2.5rem;
     --result-title-font-size: 5rem;
     --result-title-font-weight: 400;
     --result-title-transform: none;
@@ -85,7 +76,6 @@
     --result-orange-color: #A45212;
     --draw-title-color: #F3832D;
     --draw-eyebrow-color: #F3832D;
-    --result-image-height: 250px;
     --draw-image-height: 219px;
     --result-image-bg: #F8E6D5;
     --result-image-padding: 25px 32px;

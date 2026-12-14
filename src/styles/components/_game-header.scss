@@ -1,0 +1,76 @@
+@use '../abstract/mixins' as *;
+
+.game-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    max-width: 1216px;
+    padding: var(--header-padding);
+    border-radius: var(--header-radius);
+    background-color: var(--header-bg);
+}
+
+.score-board {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 12px 20px;
+    border-radius: var(--score-radius);
+    background-color: var(--header-box-bg);
+    font-family: var(--score-font);
+    font-size: var(--score-font-size);
+    font-weight: var(--score-font-weight);
+}
+
+.score {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+        content: '';
+        width: var(--score-icon-width);
+        height: var(--score-icon-height);
+        @include contain-background;
+    }
+}
+
+.score-blue {
+    color: var(--player-blue);
+
+    &::before {
+        background-image: var(--player-icon-blue);
+    }
+}
+
+.score-orange {
+    color: var(--player-orange);
+
+    &::before {
+        background-image: var(--player-icon-orange);
+    }
+}
+
+.current-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--current-player-font-size);
+    font-weight: var(--current-player-font-weight);
+}
+
+.player-icon {
+    width: var(--player-icon-width);
+    height: var(--player-icon-height);
+    @include contain-background;
+}
+
+.player-icon-blue {
+    background-image: var(--player-icon-blue);
+}
+
+.player-icon-orange {
+    background-image: var(--player-icon-orange);
+}

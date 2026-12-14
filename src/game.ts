@@ -12,6 +12,7 @@ const scoreBlue = document.getElementById('score-blue') as HTMLElement;
 const scoreOrange = document.getElementById('score-orange') as HTMLElement;
 const currentPlayerIcon = document.getElementById('current-player-icon') as HTMLElement;
 
+const HIDE_CARDS_DELAY = 1000;
 const GAME_OVER_DELAY = 800;
 
 let currentTheme = '';
@@ -19,13 +20,21 @@ let currentPlayer: Player = 'blue';
 let scores: Scores = { blue: 0, orange: 0 };
 let flippedCards: HTMLButtonElement[] = [];
 let isLocked = false;
+let hideCardsTimer = 0;
 let gameOverTimer = 0;
 
 /**
- * Returns a new list with the items in random order.
+ * Returns a new list with the items in random order (Fisher-Yates shuffle).
  */
 function shuffle(items: string[]): string[] {
-    return [...items].sort(() => Math.random() - 0.5);
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        const temp = result[i];
+        result[i] = result[randomIndex];
+        result[randomIndex] = temp;
+    }
+    return result;
 }
 
 /**
@@ -141,7 +150,7 @@ function checkMatch(): void {
         keepPair();
     } else {
         isLocked = true;
-        setTimeout(hideCards, 1000);
+        hideCardsTimer = setTimeout(hideCards, HIDE_CARDS_DELAY);
     }
 }
 
@@ -186,6 +195,7 @@ function hideCards(): void {
  * Starts a new game with the chosen settings.
  */
 export function startGame(settings: GameSettings): void {
+    clearTimeout(hideCardsTimer);
     clearTimeout(gameOverTimer);
     hideGameOver();
     currentTheme = settings.theme;

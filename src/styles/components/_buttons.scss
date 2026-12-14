@@ -1,0 +1,60 @@
+.primary-button {
+    background-color: var(--secondary-yellow);
+    border: none;
+    cursor: pointer;
+    font-family: 'Red Rose';
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.exit-button,
+.restart-button {
+    border-radius: var(--exit-radius);
+    font-family: var(--exit-font);
+    cursor: pointer;
+    transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--exit-hover-bg);
+        color: var(--exit-hover-text);
+        box-shadow: inset 0 0 0 1px var(--exit-hover-border), var(--exit-hover-shadow);
+    }
+}
+
+.exit-button {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 2px solid var(--exit-border);
+    background-color: var(--exit-bg);
+    color: var(--exit-text);
+    font-size: var(--exit-font-size);
+    font-weight: var(--exit-font-weight);
+
+    &::before {
+        content: '';
+        width: 30px;
+        height: 30px;
+        background-color: var(--exit-icon-color);
+        mask-image: url('../../assets/img/icons/move_item.png');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+        background-color: var(--exit-hover-icon-color);
+    }
+}
+
+.restart-button {
+    padding: var(--restart-padding);
+    border: 2px solid var(--restart-border);
+    background-color: var(--restart-bg);
+    color: var(--restart-text);
+    font-size: var(--restart-font-size);
+    font-weight: 700;
+}

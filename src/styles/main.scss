@@ -1,57 +1,16 @@
 @use 'abstract/variables';
 @use 'base/fonts';
+@use 'base/global';
+@use 'components/buttons';
+@use 'components/game-header';
+@use 'components/card';
+@use 'components/exit-dialog';
+@use 'components/game-over';
 @use 'pages/home';
 @use 'pages/settings';
 @use 'pages/game';
+@use 'themes/default';
 @use 'themes/code_vibes';
 @use 'themes/gaming';
 @use 'themes/da_projects';
 @use 'themes/foods';
-
-* {
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body {
-    height: 100vh;
-    height: 100dvh;
-
-    font-family: 'Almarai', sans-serif;
-}
-
-h1 {
-    font-family: 'Red Rose';
-    font-size: 8.75rem;
-}
-
-h2 {
-    font-family: 'Red Rose';
-    font-size: 3.375rem;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-main {
-    height: 100%;
-}
-
-.view {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    height: 100%;
-    gap: 80px;
-}
-
-.primary-button {
-    background-color: var(--secondary-yellow);
-    border: none;
-    cursor: pointer;
-    font-family: 'Red Rose';
-    font-weight: 700;
-    color: var(--primary-dark);
-}

@@ -1,17 +1,6 @@
 [data-theme="code_vibes"] {
     --game-bg: #303131;
-    --game-text: white;
     --game-font: 'Red Rose', sans-serif;
-    --score-font-size: 1.5rem;
-    --score-font-weight: 700;
-    --score-icon-width: 24px;
-    --score-icon-height: 20px;
-    --current-player-font-size: 1.625rem;
-    --current-player-font-weight: 400;
-    --player-icon-width: 24px;
-    --player-icon-height: 28px;
-    --exit-font-size: 1.5rem;
-    --exit-font-weight: 700;
     --header-box-bg: #3E5B54;
     --exit-bg: #3E5B54;
     --exit-border: #4DD5BC;
@@ -19,9 +8,6 @@
     --exit-hover-border: #4DD5BC;
     --exit-hover-shadow: 4px 4px 6px 0 rgba(77, 213, 188, 0.2);
     --popup-text: #303131;
-    --popup-title-font-size: 2rem;
-    --popup-title-font-weight: 700;
-    --popup-button-font-size: 1.25rem;
     --popup-primary-bg: #66CFBC;
     --popup-primary-text: white;
     --popup-primary-hover-bg: rgba(102, 207, 188, 0.7);
@@ -36,7 +22,6 @@
     --card-back-bg: linear-gradient(240deg, #4DD5BC 0%, #286F62 100%);
     --card-front-bg: #E8F3F0;
     --match-color: #4DD5BC;
-    --match-border-width: 5px;
     --match-shadow: 6px 6px 8px 0 rgba(77, 213, 188, 0.3);
     --player-blue: #2BB1FF;
     --player-orange: #F58E39;

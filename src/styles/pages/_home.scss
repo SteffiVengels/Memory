@@ -1,3 +1,5 @@
+@use '../abstract/mixins' as *;
+
 .home {
     background-color: var(--primary-dark);
     color: white;
@@ -25,9 +27,7 @@
     &::before,
     &::after {
         content: '';
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
+        @include contain-background;
         transition: transform 200ms ease;
     }
 

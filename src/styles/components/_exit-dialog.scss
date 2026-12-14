@@ -1,0 +1,71 @@
+.exit-dialog {
+    width: 540px;
+    max-width: calc(100% - 32px);
+    margin: auto;
+    padding: 40px;
+    border: none;
+    border-radius: var(--popup-radius);
+    background-color: var(--popup-bg);
+    color: var(--popup-text);
+    font-family: var(--game-font);
+
+    &::backdrop {
+        background-color: var(--popup-backdrop);
+    }
+}
+
+.exit-dialog-title {
+    font-family: inherit;
+    font-size: var(--popup-title-font-size);
+    font-weight: var(--popup-title-font-weight);
+    line-height: 1.4;
+    text-align: center;
+}
+
+.exit-dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.dialog-button {
+    padding: var(--popup-button-padding);
+    border: 2px solid;
+    border-radius: var(--popup-button-radius);
+    font-family: var(--popup-button-font);
+    font-size: var(--popup-button-font-size);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.dialog-button-primary {
+    border-color: var(--popup-primary-bg);
+    background-color: var(--popup-primary-bg);
+    color: var(--popup-primary-text);
+    box-shadow: var(--popup-primary-shadow);
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--popup-primary-hover-border);
+        background-color: var(--popup-primary-hover-bg);
+        color: var(--popup-primary-hover-text);
+        box-shadow: var(--popup-primary-hover-shadow);
+    }
+}
+
+.dialog-button-secondary {
+    border-color: var(--popup-secondary-border);
+    background-color: var(--popup-secondary-bg);
+    color: var(--popup-secondary-text);
+    box-shadow: var(--popup-secondary-shadow);
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--popup-secondary-hover-border);
+        background-color: var(--popup-secondary-hover-bg);
+        color: var(--popup-secondary-hover-text);
+        box-shadow: var(--popup-secondary-hover-shadow);
+    }
+}

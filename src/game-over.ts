@@ -74,21 +74,34 @@ function getRestartText(theme: string): string {
 }
 
 /**
+ * Fills the result screen with the draw texts and image.
+ */
+function fillDrawResult(theme: string): void {
+    resultScreen.dataset.result = 'draw';
+    resultEyebrow.textContent = "It's a";
+    resultTitle.textContent = 'Draw';
+    resultImage.src = getImage(theme, 'draw');
+}
+
+/**
+ * Fills the result screen with the winner's name and image.
+ */
+function fillWinnerResult(theme: string, winner: Player): void {
+    resultScreen.dataset.result = winner;
+    resultEyebrow.textContent = 'The winner is';
+    resultTitle.textContent = getPlayerName(winner);
+    resultImage.src = getWinnerImage(theme, winner);
+}
+
+/**
  * Fills the result screen with the winner or the draw and slides it in.
  */
 function showResult(theme: string, scores: Scores): void {
     const winner = getWinner(scores);
-
     if (winner === null) {
-        resultScreen.dataset.result = 'draw';
-        resultEyebrow.textContent = "It's a";
-        resultTitle.textContent = 'Draw';
-        resultImage.src = getImage(theme, 'draw');
+        fillDrawResult(theme);
     } else {
-        resultScreen.dataset.result = winner;
-        resultEyebrow.textContent = 'The winner is';
-        resultTitle.textContent = getPlayerName(winner);
-        resultImage.src = getWinnerImage(theme, winner);
+        fillWinnerResult(theme, winner);
     }
     restartButton.textContent = getRestartText(theme);
     resultScreen.hidden = false;

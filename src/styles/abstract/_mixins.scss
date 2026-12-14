@@ -1,3 +1,9 @@
+@mixin contain-background {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
 @mixin compact-score-board {
     .score-board {
         padding: 16px;
