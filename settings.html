@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="/src/styles/main.scss">
+    <script type="module" src="/src/settings.ts"></script>
+</head>
+
+<body onload="initSettings()">
+    <main>
+        <section class="view settings">
+            <form id="settings-form" class="settings-form" action="game.html" method="get">
+                <div class="settings-options">
+                    <h2 class="settings-title">Settings</h2>
+
+                    <fieldset class="option-group">
+                        <legend class="option-legend option-legend-theme">Game themes</legend>
+                        <label class="option">
+                            <input type="radio" name="theme" value="code_vibes" checked>
+                            <span>Code vibes theme</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="theme" value="gaming">
+                            <span>Gaming theme</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="theme" value="da_projects">
+                            <span>DA Projects theme</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="theme" value="foods">
+                            <span>Foods theme</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="option-group">
+                        <legend class="option-legend option-legend-player">Choose player</legend>
+                        <label class="option">
+                            <input type="radio" name="player" value="blue">
+                            <span>Blue</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="player" value="orange">
+                            <span>Orange</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="option-group">
+                        <legend class="option-legend option-legend-size">Board size</legend>
+                        <label class="option">
+                            <input type="radio" name="size" value="16">
+                            <span>16 cards</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="size" value="24">
+                            <span>24 cards</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="size" value="36">
+                            <span>36 cards</span>
+                        </label>
+                    </fieldset>
+                </div>
+
+                <div class="settings-preview">
+                    <img id="theme-preview" class="theme-preview" width="460" height="412" src="./src/assets/img/themes/code_vibes/code_vibes_theme_visual.png" alt="Preview of the selected theme">
+
+                    <div class="settings-summary">
+                        <div class="summary-values">
+                            <span class="summary-item"><span id="summary-theme" class="summary-text summary-text-theme">Game theme</span></span>
+                            <span class="summary-item"><span id="summary-player" class="summary-text summary-text-player">Player</span></span>
+                            <span class="summary-item"><span id="summary-size" class="summary-text summary-text-size">Board size</span></span>
+                        </div>
+                        <button type="submit" id="start-button" class="primary-button start-button" disabled><span class="start-button-text">Start</span></button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

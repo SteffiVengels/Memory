@@ -10,129 +10,18 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <script type="module" src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 
 <body>
     <main>
-        <section id="home-view" class="view home">
+        <section class="view home">
             <hgroup>
                 <p class="eyebrow">It's play time.</p>
                 <h1>Ready to play?</h1>
             </hgroup>
-            <button type="button" id="play-button" class="primary-button home-button">Play</button>
+            <a href="settings.html" class="primary-button home-button">Play</a>
             <img class="home-img" src="./src/assets/img/icons/stadia_controller_home.png" alt="">
-        </section>
-
-        <section id="settings-view" class="view settings" hidden>
-            <form id="settings-form" class="settings-form">
-                <div class="settings-options">
-                    <h2 class="settings-title">Settings</h2>
-
-                    <fieldset class="option-group">
-                        <legend class="option-legend option-legend-theme">Game themes</legend>
-                        <label class="option">
-                            <input type="radio" name="theme" value="code_vibes" checked>
-                            <span>Code vibes theme</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="theme" value="gaming">
-                            <span>Gaming theme</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="theme" value="da_projects">
-                            <span>DA Projects theme</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="theme" value="foods">
-                            <span>Foods theme</span>
-                        </label>
-                    </fieldset>
-
-                    <fieldset class="option-group">
-                        <legend class="option-legend option-legend-player">Choose player</legend>
-                        <label class="option">
-                            <input type="radio" name="player" value="blue">
-                            <span>Blue</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="player" value="orange">
-                            <span>Orange</span>
-                        </label>
-                    </fieldset>
-
-                    <fieldset class="option-group">
-                        <legend class="option-legend option-legend-size">Board size</legend>
-                        <label class="option">
-                            <input type="radio" name="size" value="16">
-                            <span>16 cards</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="size" value="24">
-                            <span>24 cards</span>
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="size" value="36">
-                            <span>36 cards</span>
-                        </label>
-                    </fieldset>
-                </div>
-
-                <div class="settings-preview">
-                    <img id="theme-preview" class="theme-preview" src="./src/assets/img/themes/code_vibes/code_vibes_theme_visual.png" alt="Preview of the selected theme">
-
-                    <div class="settings-summary">
-                        <span id="summary-theme" class="summary-item">Game theme</span>
-                        <span id="summary-player" class="summary-item">Player</span>
-                        <span id="summary-size" class="summary-item">Board size</span>
-                        <button type="submit" id="start-button" class="primary-button start-button" disabled>Start</button>
-                    </div>
-                </div>
-            </form>
-        </section>
-
-        <section id="game-view" class="view game" hidden>
-            <header class="game-header">
-                <div class="score-board">
-                    <span class="score score-blue"><span class="score-label">Blue</span> <span id="score-blue">0</span></span>
-                    <span class="score score-orange"><span class="score-label">Orange</span> <span id="score-orange">0</span></span>
-                </div>
-                <p class="current-player">
-                    Current player:
-                    <span id="current-player-icon" class="player-icon"></span>
-                </p>
-                <button type="button" id="exit-button" class="exit-button">Exit game</button>
-            </header>
-
-            <div id="game-board" class="game-board"></div>
-
-            <dialog id="exit-dialog" class="exit-dialog">
-                <h2 class="exit-dialog-title">Are you sure you want to quit the game?</h2>
-                <div class="exit-dialog-actions">
-                    <button type="button" id="back-button" class="dialog-button dialog-button-primary">Back to game</button>
-                    <button type="button" id="quit-button" class="dialog-button dialog-button-secondary">Exit game</button>
-                </div>
-            </dialog>
-
-            <div id="game-over" class="game-over" hidden>
-                <div class="game-over-screen">
-                    <h2 class="game-over-title">Game over</h2>
-                    <p class="final-score-label">Final score</p>
-                    <div class="score-board">
-                        <span class="score score-blue"><span class="score-label">Blue</span> <span id="final-score-blue">0</span></span>
-                        <span class="score score-orange"><span class="score-label">Orange</span> <span id="final-score-orange">0</span></span>
-                    </div>
-                </div>
-
-                <div id="result-screen" class="result-screen" hidden>
-                    <hgroup class="result-heading">
-                        <p id="result-eyebrow" class="result-eyebrow">The winner is</p>
-                        <h2 id="result-title" class="result-title"></h2>
-                    </hgroup>
-                    <img id="result-image" class="result-image" alt="">
-                    <button type="button" id="restart-button" class="restart-button">Back to start</button>
-                </div>
-            </div>
         </section>
     </main>
 </body>

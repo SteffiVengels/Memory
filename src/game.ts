@@ -1,46 +1,48 @@
-import { hideGameOver, showGameOver } from './game-over';
+import { closeExitDialog, openExitDialog, quitGame } from './exit-dialog';
+import { backToStart, showGameOver } from './game-over';
 import type { GameSettings, Player, Scores } from './interfaces/game-settings.interface';
-
-const cardImages = import.meta.glob<string>('./assets/img/themes/*/cards/*.png', {
-    eager: true,
-    import: 'default',
-});
-
-const gameView = document.getElementById('game-view') as HTMLElement;
-const gameBoard = document.getElementById('game-board') as HTMLElement;
-const scoreBlue = document.getElementById('score-blue') as HTMLElement;
-const scoreOrange = document.getElementById('score-orange') as HTMLElement;
-const currentPlayerIcon = document.getElementById('current-player-icon') as HTMLElement;
 
 const HIDE_CARDS_DELAY = 1000;
 const GAME_OVER_DELAY = 800;
 
 let currentTheme = '';
 let currentPlayer: Player = 'blue';
-let scores: Scores = { blue: 0, orange: 0 };
+const scores: Scores = { blue: 0, orange: 0 };
 let flippedCards: HTMLButtonElement[] = [];
 let isLocked = false;
-let hideCardsTimer = 0;
-let gameOverTimer = 0;
 
 /**
  * Returns a new list with the items in random order (Fisher-Yates shuffle).
+ *
+ * @param items - List to shuffle. It is not changed.
  */
 function shuffle(items: string[]): string[] {
     const result = [...items];
     for (let i = result.length - 1; i > 0; i--) {
         const randomIndex = Math.floor(Math.random() * (i + 1));
-        const temp = result[i];
-        result[i] = result[randomIndex];
-        result[randomIndex] = temp;
+        [result[i], result[randomIndex]] = [result[randomIndex], result[i]];
     }
     return result;
 }
 
 /**
+ * Returns the URLs of all card images of all themes, by file path.
+ * Vite replaces import.meta.glob with the image URLs when it builds the page.
+ */
+function getCardImages(): Record<string, string> {
+    return import.meta.glob<string>('./assets/img/themes/*/cards/*.png', {
+        eager: true,
+        import: 'default',
+    });
+}
+
+/**
  * Returns the URLs of all card images of a theme.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
 function getThemeImages(theme: string): string[] {
+    const cardImages = getCardImages();
     const images: string[] = [];
     for (const path in cardImages) {
         if (path.includes(`/themes/${theme}/cards/`)) {
@@ -51,7 +53,20 @@ function getThemeImages(theme: string): string[] {
 }
 
 /**
+ * Returns the shuffled image URLs of all cards on the board, every image twice.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param size - Number of cards on the board (16, 24 or 36).
+ */
+function createDeck(theme: string, size: number): string[] {
+    const motifs = shuffle(getThemeImages(theme)).slice(0, size / 2);
+    return shuffle([...motifs, ...motifs]);
+}
+
+/**
  * Creates the HTML for a single card.
+ *
+ * @param imageUrl - URL of the image on the front of the card.
  */
 function createCardHtml(imageUrl: string): string {
     return `
@@ -65,20 +80,15 @@ function createCardHtml(imageUrl: string): string {
 }
 
 /**
- * Builds the game board with shuffled card pairs.
+ * Fills the game board with shuffled card pairs.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param size - Number of cards on the board (16, 24 or 36).
  */
 function renderBoard(theme: string, size: number): void {
-    const pairCount = size / 2;
-    const motifs = shuffle(getThemeImages(theme)).slice(0, pairCount);
-    const deck = shuffle([...motifs, ...motifs]);
-
-    let html = '';
-    for (const imageUrl of deck) {
-        html += createCardHtml(imageUrl);
-    }
-
+    const gameBoard = document.getElementById('game-board') as HTMLElement;
     gameBoard.dataset.size = String(size);
-    gameBoard.innerHTML = html;
+    gameBoard.innerHTML = createDeck(theme, size).map(createCardHtml).join('');
     addCardListeners();
 }
 
@@ -86,16 +96,33 @@ function renderBoard(theme: string, size: number): void {
  * Adds a click listener to every card on the board.
  */
 function addCardListeners(): void {
-    const cards = gameBoard.querySelectorAll<HTMLButtonElement>('.card');
+    const cards = document.querySelectorAll<HTMLButtonElement>('#game-board .card');
     cards.forEach((card) => {
         card.addEventListener('click', () => flipCard(card));
     });
 }
 
 /**
+ * Connects the buttons of the header, the exit dialog and the result screen.
+ */
+function addButtonListeners(): void {
+    const exitButton = document.getElementById('exit-button') as HTMLButtonElement;
+    const backButton = document.getElementById('back-button') as HTMLButtonElement;
+    const quitButton = document.getElementById('quit-button') as HTMLButtonElement;
+    const restartButton = document.getElementById('restart-button') as HTMLButtonElement;
+    exitButton.addEventListener('click', () => openExitDialog(currentTheme));
+    backButton.addEventListener('click', closeExitDialog);
+    quitButton.addEventListener('click', quitGame);
+    restartButton.addEventListener('click', backToStart);
+}
+
+/**
  * Shows the scores and the current player in the header.
  */
 function updateHeader(): void {
+    const scoreBlue = document.getElementById('score-blue') as HTMLElement;
+    const scoreOrange = document.getElementById('score-orange') as HTMLElement;
+    const currentPlayerIcon = document.getElementById('current-player-icon') as HTMLElement;
     scoreBlue.textContent = String(scores.blue);
     scoreOrange.textContent = String(scores.orange);
     currentPlayerIcon.className = `player-icon player-icon-${currentPlayer}`;
@@ -105,42 +132,35 @@ function updateHeader(): void {
  * Switches to the other player.
  */
 function switchPlayer(): void {
-    if (currentPlayer === 'blue') {
-        currentPlayer = 'orange';
-    } else {
-        currentPlayer = 'blue';
-    }
+    currentPlayer = currentPlayer === 'blue' ? 'orange' : 'blue';
     updateHeader();
 }
 
 /**
  * Flips a card and checks for a pair once two cards are open.
+ *
+ * @param card - Card button that was clicked.
  */
 function flipCard(card: HTMLButtonElement): void {
     if (isLocked || card.classList.contains('is-flipped')) {
         return;
     }
-
     card.classList.add('is-flipped');
     flippedCards.push(card);
-
     if (flippedCards.length === 2) {
         checkMatch();
     }
 }
 
 /**
- * Checks whether the two flipped cards show the same image.
+ * Keeps the two flipped cards if they show the same image, otherwise turns them back.
  */
 function checkMatch(): void {
-    const firstCard = flippedCards[0];
-    const secondCard = flippedCards[1];
-
-    if (firstCard.dataset.image === secondCard.dataset.image) {
+    if (flippedCards[0].dataset.image === flippedCards[1].dataset.image) {
         keepPair();
     } else {
         isLocked = true;
-        hideCardsTimer = setTimeout(hideCards, HIDE_CARDS_DELAY);
+        setTimeout(hideCards, HIDE_CARDS_DELAY);
     }
 }
 
@@ -148,52 +168,60 @@ function checkMatch(): void {
  * Marks the flipped cards as found and gives the current player a point.
  */
 function keepPair(): void {
-    for (const card of flippedCards) {
-        card.classList.add('is-matched');
-    }
-    scores[currentPlayer] += 1;
+    flippedCards.forEach((card) => card.classList.add('is-matched'));
     flippedCards = [];
+    scores[currentPlayer] += 1;
     updateHeader();
-
-    if (allPairsFound()) {
-        isLocked = true;
-        gameOverTimer = setTimeout(() => showGameOver(currentTheme, scores), GAME_OVER_DELAY);
-    }
+    checkGameOver();
 }
 
 /**
- * Returns true when every card on the board is part of a found pair.
+ * Shows the game over screen once every card on the board is found.
  */
-function allPairsFound(): boolean {
-    const openCards = gameBoard.querySelectorAll('.card:not(.is-matched)');
-    return openCards.length === 0;
+function checkGameOver(): void {
+    const openCards = document.querySelectorAll('#game-board .card:not(.is-matched)');
+    if (openCards.length === 0) {
+        isLocked = true;
+        setTimeout(() => showGameOver(currentTheme, scores), GAME_OVER_DELAY);
+    }
 }
 
 /**
  * Turns the flipped cards back over and lets the other player play.
  */
 function hideCards(): void {
-    for (const card of flippedCards) {
-        card.classList.remove('is-flipped');
-    }
+    flippedCards.forEach((card) => card.classList.remove('is-flipped'));
     flippedCards = [];
     isLocked = false;
     switchPlayer();
 }
 
 /**
- * Starts a new game with the chosen settings.
+ * Reads the settings from the URL, e.g. game.html?theme=gaming&player=blue&size=24.
  */
-export function startGame(settings: GameSettings): void {
-    clearTimeout(hideCardsTimer);
-    clearTimeout(gameOverTimer);
-    hideGameOver();
+function readSettingsFromUrl(): GameSettings {
+    const params = new URLSearchParams(window.location.search);
+    return {
+        theme: params.get('theme') as string,
+        player: params.get('player') as Player,
+        size: Number(params.get('size')),
+    };
+}
+
+/**
+ * Starts the game with the settings from the URL.
+ * Called by onload on the body of game.html.
+ */
+function initGame(): void {
+    const settings = readSettingsFromUrl();
+    const gameView = document.getElementById('game-view') as HTMLElement;
     currentTheme = settings.theme;
-    gameView.dataset.theme = settings.theme;
     currentPlayer = settings.player;
-    scores = { blue: 0, orange: 0 };
-    flippedCards = [];
-    isLocked = false;
+    gameView.dataset.theme = settings.theme;
+    addButtonListeners();
     renderBoard(settings.theme, settings.size);
     updateHeader();
 }
+
+// Module functions are not global, so onload="initGame()" needs this to find the function.
+window.initGame = initGame;

@@ -1,28 +1,25 @@
 import type { Player, Scores } from './interfaces/game-settings.interface';
 
-const resultImages = import.meta.glob<string>(
-    ['./assets/img/themes/*/draw.png', './assets/img/themes/*/winner*.png'],
-    {
-        eager: true,
-        import: 'default',
-    },
-);
-
 const RESULT_DELAY = 1200;
 
-const gameOver = document.getElementById('game-over') as HTMLElement;
-const finalScoreBlue = document.getElementById('final-score-blue') as HTMLElement;
-const finalScoreOrange = document.getElementById('final-score-orange') as HTMLElement;
-const resultScreen = document.getElementById('result-screen') as HTMLElement;
-const resultEyebrow = document.getElementById('result-eyebrow') as HTMLElement;
-const resultTitle = document.getElementById('result-title') as HTMLElement;
-const resultImage = document.getElementById('result-image') as HTMLImageElement;
-const restartButton = document.getElementById('restart-button') as HTMLButtonElement;
-
-let resultTimer = 0;
+/**
+ * Returns the URLs of all draw and winner images of all themes, by file path.
+ * Vite replaces import.meta.glob with the image URLs when it builds the page.
+ */
+function getResultImages(): Record<string, string> {
+    return import.meta.glob<string>(
+        ['./assets/img/themes/*/draw.png', './assets/img/themes/*/winner*.png'],
+        {
+            eager: true,
+            import: 'default',
+        },
+    );
+}
 
 /**
  * Returns the player with more pairs, or null if both have the same score.
+ *
+ * @param scores - Number of pairs found by each player.
  */
 function getWinner(scores: Scores): Player | null {
     if (scores.blue > scores.orange) {
@@ -35,48 +32,54 @@ function getWinner(scores: Scores): Player | null {
 }
 
 /**
- * Returns the URL of a result image of a theme, or an empty string if it does not exist.
+ * Returns the URL of a result image of a theme.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param fileName - Image name without ".png", e.g. "draw" or "winner_blue".
  */
 function getImage(theme: string, fileName: string): string {
-    const path = `./assets/img/themes/${theme}/${fileName}.png`;
-    return resultImages[path] ?? '';
+    return getResultImages()[`./assets/img/themes/${theme}/${fileName}.png`];
 }
 
 /**
- * Returns the winner image of a theme. Falls back to the shared winner image.
+ * Returns the winner image of a theme.
+ * Most themes have one image per player, the gaming theme has one image for both.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param winner - Player who won the game.
  */
 function getWinnerImage(theme: string, winner: Player): string {
-    const playerImage = getImage(theme, `winner_${winner}`);
-    if (playerImage !== '') {
-        return playerImage;
-    }
-    return getImage(theme, 'winner');
+    return getImage(theme, `winner_${winner}`) ?? getImage(theme, 'winner');
 }
 
 /**
  * Returns the player name with a capital first letter, e.g. "Blue Player".
+ *
+ * @param player - Player whose name is returned.
  */
 function getPlayerName(player: Player): string {
-    if (player === 'blue') {
-        return 'Blue Player';
-    }
-    return 'Orange Player';
+    return player === 'blue' ? 'Blue Player' : 'Orange Player';
 }
 
 /**
  * Returns the text of the restart button for a theme.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
 function getRestartText(theme: string): string {
-    if (theme === 'gaming' || theme === 'da_projects' || theme === 'foods') {
-        return 'Home';
-    }
-    return 'Back to start';
+    return theme === 'code_vibes' ? 'Back to start' : 'Home';
 }
 
 /**
  * Fills the result screen with the draw texts and image.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
 function fillDrawResult(theme: string): void {
+    const resultScreen = document.getElementById('result-screen') as HTMLElement;
+    const resultEyebrow = document.getElementById('result-eyebrow') as HTMLElement;
+    const resultTitle = document.getElementById('result-title') as HTMLElement;
+    const resultImage = document.getElementById('result-image') as HTMLImageElement;
     resultScreen.dataset.result = 'draw';
     resultEyebrow.textContent = "It's a";
     resultTitle.textContent = 'Draw';
@@ -85,8 +88,15 @@ function fillDrawResult(theme: string): void {
 
 /**
  * Fills the result screen with the winner's name and image.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param winner - Player who won the game.
  */
 function fillWinnerResult(theme: string, winner: Player): void {
+    const resultScreen = document.getElementById('result-screen') as HTMLElement;
+    const resultEyebrow = document.getElementById('result-eyebrow') as HTMLElement;
+    const resultTitle = document.getElementById('result-title') as HTMLElement;
+    const resultImage = document.getElementById('result-image') as HTMLImageElement;
     resultScreen.dataset.result = winner;
     resultEyebrow.textContent = 'The winner is';
     resultTitle.textContent = getPlayerName(winner);
@@ -95,35 +105,42 @@ function fillWinnerResult(theme: string, winner: Player): void {
 
 /**
  * Fills the result screen with the winner or the draw and slides it in.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param scores - Final number of pairs of each player.
  */
 function showResult(theme: string, scores: Scores): void {
+    const restartButton = document.getElementById('restart-button') as HTMLButtonElement;
+    const resultScreen = document.getElementById('result-screen') as HTMLElement;
     const winner = getWinner(scores);
-    if (winner === null) {
-        fillDrawResult(theme);
-    } else {
+    if (winner) {
         fillWinnerResult(theme, winner);
+    } else {
+        fillDrawResult(theme);
     }
     restartButton.textContent = getRestartText(theme);
     resultScreen.hidden = false;
 }
 
 /**
- * Shows the game over screen and, after a short delay, the result screen.
+ * Shows the game over screen with the final score and, after a short delay, the result screen.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
+ * @param scores - Final number of pairs of each player.
  */
 export function showGameOver(theme: string, scores: Scores): void {
+    const gameOver = document.getElementById('game-over') as HTMLElement;
+    const finalScoreBlue = document.getElementById('final-score-blue') as HTMLElement;
+    const finalScoreOrange = document.getElementById('final-score-orange') as HTMLElement;
     finalScoreBlue.textContent = String(scores.blue);
     finalScoreOrange.textContent = String(scores.orange);
-    resultScreen.hidden = true;
     gameOver.hidden = false;
-
-    resultTimer = setTimeout(() => showResult(theme, scores), RESULT_DELAY);
+    setTimeout(() => showResult(theme, scores), RESULT_DELAY);
 }
 
 /**
- * Hides the game over and result screens and stops a pending result.
+ * Goes back to the start page.
  */
-export function hideGameOver(): void {
-    clearTimeout(resultTimer);
-    gameOver.hidden = true;
-    resultScreen.hidden = true;
+export function backToStart(): void {
+    window.location.href = 'index.html';
 }

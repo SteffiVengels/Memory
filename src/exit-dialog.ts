@@ -1,10 +1,7 @@
-const gameView = document.getElementById('game-view') as HTMLElement;
-const exitDialog = document.getElementById('exit-dialog') as HTMLDialogElement;
-const backButton = document.getElementById('back-button') as HTMLButtonElement;
-const quitButton = document.getElementById('quit-button') as HTMLButtonElement;
-
 /**
  * Returns the text of the "back to game" button for a theme.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
 function getBackText(theme: string): string {
     if (theme === 'gaming' || theme === 'foods') {
@@ -15,19 +12,22 @@ function getBackText(theme: string): string {
 
 /**
  * Returns the text of the "quit game" button for a theme.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
 function getQuitText(theme: string): string {
-    if (theme === 'gaming') {
-        return 'Yes, quit game';
-    }
-    return 'Exit game';
+    return theme === 'gaming' ? 'Yes, quit game' : 'Exit game';
 }
 
 /**
- * Sets the button texts for the current theme and opens the exit dialog.
+ * Sets the button texts for the theme and opens the exit dialog.
+ *
+ * @param theme - Folder name of the theme, e.g. "code_vibes".
  */
-export function openExitDialog(): void {
-    const theme = gameView.dataset.theme ?? '';
+export function openExitDialog(theme: string): void {
+    const exitDialog = document.getElementById('exit-dialog') as HTMLDialogElement;
+    const backButton = document.getElementById('back-button') as HTMLButtonElement;
+    const quitButton = document.getElementById('quit-button') as HTMLButtonElement;
     backButton.textContent = getBackText(theme);
     quitButton.textContent = getQuitText(theme);
     exitDialog.showModal();
@@ -37,7 +37,13 @@ export function openExitDialog(): void {
  * Closes the exit dialog.
  */
 export function closeExitDialog(): void {
+    const exitDialog = document.getElementById('exit-dialog') as HTMLDialogElement;
     exitDialog.close();
 }
 
-backButton.addEventListener('click', closeExitDialog);
+/**
+ * Leaves the game and goes back to the settings page.
+ */
+export function quitGame(): void {
+    window.location.href = 'settings.html';
+}

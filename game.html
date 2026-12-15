@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="/src/styles/main.scss">
+    <script type="module" src="/src/game.ts"></script>
+</head>
+
+<body onload="initGame()">
+    <main>
+        <section id="game-view" class="view game">
+            <header class="game-header">
+                <div class="score-board">
+                    <span class="score score-blue"><span class="score-label">Blue</span> <span id="score-blue">0</span></span>
+                    <span class="score score-orange"><span class="score-label">Orange</span> <span id="score-orange">0</span></span>
+                </div>
+                <p class="current-player">
+                    Current player:
+                    <span id="current-player-icon" class="player-icon"></span>
+                </p>
+                <button type="button" id="exit-button" class="exit-button">Exit game</button>
+            </header>
+
+            <div id="game-board" class="game-board"></div>
+
+            <dialog id="exit-dialog" class="exit-dialog">
+                <h2 class="exit-dialog-title">Are you sure you want to quit the game?</h2>
+                <div class="exit-dialog-actions">
+                    <button type="button" id="back-button" class="dialog-button dialog-button-primary">Back to game</button>
+                    <button type="button" id="quit-button" class="dialog-button dialog-button-secondary">Exit game</button>
+                </div>
+            </dialog>
+
+            <div id="game-over" class="game-over" hidden>
+                <div class="game-over-screen">
+                    <h2 class="game-over-title">Game over</h2>
+                    <p class="final-score-label">Final score</p>
+                    <div class="score-board">
+                        <span class="score score-blue"><span class="score-label">Blue</span> <span id="final-score-blue">0</span></span>
+                        <span class="score score-orange"><span class="score-label">Orange</span> <span id="final-score-orange">0</span></span>
+                    </div>
+                </div>
+
+                <div id="result-screen" class="result-screen" hidden>
+                    <hgroup class="result-heading">
+                        <p id="result-eyebrow" class="result-eyebrow">The winner is</p>
+                        <h2 id="result-title" class="result-title"></h2>
+                    </hgroup>
+                    <img id="result-image" class="result-image" alt="">
+                    <button type="button" id="restart-button" class="restart-button">Back to start</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
